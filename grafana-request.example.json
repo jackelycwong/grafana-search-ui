@@ -1,0 +1,29 @@
+{
+  "queries": [
+    {
+      "refId": "A",
+      "datasource": {
+        "type": "grafana-bigquery-datasource",
+        "uid": "bda74dff-5852-4cdc-bf9c-bbbf203cf72c"
+      },
+      "rawSql": "SELECT datetime,\n       CONCAT(level_name, ' ', JSON_VALUE(context,'$.namespace'), ' ', message) AS title,\n       JSON_VALUE(context,'$.namespace') AS namespace,\n       JSON_VALUE(context,'$.package_name') AS package_name,\n       JSON_VALUE(context,'$.package_version') AS package_version,\n       JSON_VALUE(log4js,'$.category') AS category,\n       TO_JSON_STRING(extra) AS extra,\n       level AS error_code,\n       level_name,\n       TO_JSON_STRING(context) AS context_str,\n       message\nFROM `{{bq_project}}.{{bq_dataset}}.{{bq_table}}`\nWHERE $__timeFilter(datetime)\n      AND ('{{project_filter}}' = 'false' OR JSON_VALUE(context,'$.project_name') IN ({{project_sql_list}}))\n      AND ('{{namespace_filter}}' = 'false' OR JSON_VALUE(context,'$.namespace') IN ({{namespace_sql_list}}))\n      AND ('{{level_name_filter}}' = 'false' OR level_name IN ({{level_name_sql_list}}))\n      AND ('{{package_name_filter}}' = 'false' OR JSON_VALUE(context, '$.package_name') IN ({{package_name_sql_list}}))\n      AND ('{{category_filter}}' = 'false' OR JSON_VALUE(log4js,'$.category') IN ({{category_sql_list}}))\n      AND ('{{status_filter}}' = 'false' OR JSON_VALUE(context,'$.status_code') IN ({{status_sql_list}}))\n      AND ('{{message_search_sql}}' = '' OR SEARCH(message, '{{message_search_sql}}'))\n      AND ('{{context_or_sql}}' = '' OR SEARCH(TO_JSON_STRING(context), '{{context_or_sql}}') )\n      AND ('{{exclude_project_filter}}' = 'false' OR JSON_VALUE(context,'$.project_name') NOT IN ({{exclude_project_sql_list}}))\n      AND ('{{exclude_namespace_filter}}' = 'false' OR JSON_VALUE(context,'$.namespace') NOT IN ({{exclude_namespace_sql_list}}))\n      AND ('{{exclude_package_name_filter}}' = 'false' OR JSON_VALUE(context,'$.package_name') NOT IN ({{exclude_package_name_sql_list}}))\n      AND ('{{exclude_level_name_filter}}' = 'false' OR level_name NOT IN ({{exclude_level_name_sql_list}}))\n      AND ('{{exclude_category_filter}}' = 'false' OR JSON_VALUE(log4js,'$.category') NOT IN ({{exclude_category_sql_list}}))\n      AND ('{{exclude_status_filter}}' = 'false' OR JSON_VALUE(context,'$.status_code') NOT IN ({{exclude_status_sql_list}}))\n      AND ('{{exclude_context_filter}}' = 'false' OR NOT SEARCH(TO_JSON_STRING(context), '{{exclude_context_search_sql}}'))\n      AND ('' = '' OR SEARCH(TO_JSON_STRING(context), REGEXP_REPLACE('', r'\\s+', ' OR ') ) )\n      AND ('' = '' OR NOT REGEXP_CONTAINS(TO_JSON_STRING(context), r'' ))\n      AND ('' = '' OR SEARCH(TO_JSON_STRING(extra), ''))\nORDER BY datetime DESC\nLIMIT {{limit}}",
+      "format": 1,
+      "connectionArgs": {
+        "location": "asia-southeast1"
+      },
+      "datasourceId": 236,
+      "intervalMs": 500,
+      "maxDataPoints": 1204
+    }
+  ],
+  "range": {
+    "from": "{{start_iso}}",
+    "to": "{{end_iso}}",
+    "raw": {
+      "from": "{{start_iso}}",
+      "to": "{{end_iso}}"
+    }
+  },
+  "from": "{{start_ms}}",
+  "to": "{{end_ms}}"
+}

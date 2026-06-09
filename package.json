@@ -1,0 +1,17 @@
+{
+  "name": "log-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CLI for filtering CSV logs by incident time range and behavior keyword.",
+  "bin": {
+    "log-filter": "./log-filter.js"
+  },
+  "scripts": {
+    "filter": "node log-filter.js",
+    "serve": "node log-filter.js serve",
+    "dev": "nodemon --watch log-filter.js --watch lib --ext js log-filter.js serve"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}

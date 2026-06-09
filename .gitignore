@@ -1,0 +1,25 @@
+# AI assistant context file (project-local, not for public repo)
+CLAUDE.md
+
+# 機密設定（含 cookie / token / grafana url）
+log-filter.config.json
+
+# 開發者工具
+node_modules/
+
+# macOS
+.DS_Store
+
+# 輸出目錄（CLI 模式產生）
+filtered-logs/
+logs/
+
+# 編輯器
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 環境變數（如果之後改用 .env）
+.env
+.env.*
