@@ -1,5 +1,15 @@
 # grafana-search-ui
 
+> A local web UI + proxy server for faster Grafana / BigQuery log debugging.  
+> Chip-based filters, time picker, pattern grouping, correlate across services — all running on `localhost:3000`, no extra infra needed.  
+> 📖 [中文說明見下方](#為什麼做這個工具)
+
+```bash
+npm install && npm run dev   # then open http://localhost:3000
+```
+
+---
+
 幫 RD 在 Grafana / BigQuery 上更快做 log debug 查詢的本地工具。
 
 提供兩種使用方式：
